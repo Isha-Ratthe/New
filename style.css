@@ -1,0 +1,328 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:40px 15px;
+overflow-x:hidden;
+background:linear-gradient(135deg,#fffdfd,#ffeef3,#fff7f9);
+position:relative;
+}
+
+.container{
+width:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.card{
+width:100%;
+max-width:650px;
+padding:40px 30px;
+border-radius:30px;
+background:rgba(255,255,255,.70);
+backdrop-filter:blur(18px);
+box-shadow:0 20px 45px rgba(255,105,180,.18);
+text-align:center;
+position:relative;
+z-index:2;
+animation:fadeUp 1s ease;
+}
+
+.photo{
+width:260px;
+height:260px;
+border-radius:50%;
+object-fit:cover;
+border:8px solid white;
+box-shadow:0 0 35px rgba(255,105,180,.35);
+margin-bottom:20px;
+transition:.4s;
+}
+
+.photo:hover{
+transform:scale(1.05);
+}
+
+h1{
+font-family:'Great Vibes',cursive;
+font-size:68px;
+color:#ff4f8b;
+margin-bottom:8px;
+}
+
+h2{
+font-family:'Playfair Display',serif;
+font-style:italic;
+font-size:36px;
+color:#444;
+margin-bottom:18px;
+line-height:1.4;
+}
+
+.quote{
+font-size:17px;
+color:#666;
+line-height:1.8;
+margin-bottom:30px;
+}
+
+input[type=date],
+input[type=time],
+#ampm{
+padding:16px;
+border:none;
+outline:none;
+border-radius:18px;
+background:#fff;
+font-size:16px;
+box-shadow:0 8px 18px rgba(0,0,0,.08);
+}
+
+input[type=date]{
+width:100%;
+margin-bottom:18px;
+}
+
+.time-row{
+display:flex;
+gap:12px;
+margin-bottom:20px;
+}
+
+#time{
+flex:2;
+}
+
+#ampm{
+flex:1;
+cursor:pointer;
+}
+
+h3{
+font-size:24px;
+color:#ff4f8b;
+margin:25px 0;
+}
+
+.options{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:15px;
+}
+
+.options input{
+display:none;
+}
+
+.options label{
+cursor:pointer;
+}
+
+.options span{
+display:block;
+padding:18px;
+background:white;
+border-radius:18px;
+font-size:16px;
+font-weight:500;
+box-shadow:0 8px 18px rgba(0,0,0,.08);
+transition:.3s;
+}
+
+.options span:hover{
+transform:translateY(-5px);
+box-shadow:0 12px 25px rgba(255,105,180,.22);
+}
+
+.options input:checked+span{
+background:#ff6b9e;
+color:white;
+transform:scale(1.05);
+}
+
+button{
+margin-top:30px;
+width:100%;
+padding:18px;
+border:none;
+border-radius:50px;
+font-size:20px;
+font-weight:600;
+cursor:pointer;
+background:linear-gradient(135deg,#ff5f95,#ff8eb6);
+color:white;
+box-shadow:0 12px 25px rgba(255,105,180,.35);
+transition:.35s;
+}
+
+button:hover{
+transform:translateY(-4px) scale(1.02);
+}
+/* Floating Hearts */
+
+#hearts{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+overflow:hidden;
+pointer-events:none;
+z-index:1;
+}
+
+.heart{
+position:absolute;
+bottom:-50px;
+font-size:20px;
+color:#ff6b9e;
+animation:float linear forwards;
+opacity:.8;
+}
+
+/* Popup */
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.35);
+display:none;
+justify-content:center;
+align-items:center;
+backdrop-filter:blur(6px);
+z-index:999;
+}
+
+.popup-card{
+width:90%;
+max-width:420px;
+background:white;
+padding:35px;
+border-radius:25px;
+text-align:center;
+box-shadow:0 15px 40px rgba(0,0,0,.2);
+animation:popup .4s ease;
+}
+
+.popup-card h2{
+font-family:'Great Vibes',cursive;
+font-size:52px;
+color:#ff4f8b;
+margin-bottom:15px;
+}
+
+.popup-card p{
+font-size:18px;
+color:#555;
+line-height:1.8;
+margin-bottom:25px;
+}
+
+.popup-card button{
+margin-top:10px;
+}
+
+/* Animations */
+
+@keyframes float{
+
+0%{
+transform:translateY(0) rotate(0deg);
+opacity:0;
+}
+
+10%{
+opacity:.8;
+}
+
+100%{
+transform:translateY(-120vh) rotate(360deg);
+opacity:0;
+}
+
+}
+
+@keyframes fadeUp{
+
+from{
+opacity:0;
+transform:translateY(40px);
+}
+
+to{
+opacity:1;
+transform:translateY(0);
+}
+
+}
+
+@keyframes popup{
+
+from{
+transform:scale(.7);
+opacity:0;
+}
+
+to{
+transform:scale(1);
+opacity:1;
+}
+
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.card{
+padding:30px 20px;
+}
+
+.photo{
+width:200px;
+height:200px;
+}
+
+h1{
+font-size:54px;
+}
+
+h2{
+font-size:28px;
+}
+
+.time-row{
+flex-direction:column;
+}
+
+#time,
+#ampm{
+width:100%;
+}
+
+.options{
+grid-template-columns:1fr;
+}
+
+button{
+font-size:18px;
+padding:16px;
+}
+
+.quote{
+font-size:16px;
+}
+
+}

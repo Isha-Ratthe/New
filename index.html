@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Special Date ❤️</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,500;1,700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div id="hearts"></div>
+
+<div class="container">
+
+    <div class="card">
+
+        <img src="photo.jpg" class="photo" alt="Us">
+
+        <h1>My Baby ❤️</h1>
+
+        <h2>Will You Go On A Date With Me? 🌹</h2>
+
+        <p class="quote">
+            Every moment with you becomes my favourite memory...
+            Let's create another one together. ❤️
+        </p>
+
+        <label for="date">Choose a date</label>
+        <input type="date" id="date" name="date">
+
+        <div class="time-row">
+            <label for="time">Time</label>
+            <input type="time" id="time">
+
+            <label for="ampm">AM / PM</label>
+            <select id="ampm" name="ampm">
+                <option value="">AM / PM</option>
+                <option value="AM">AM</option>
+                <option value="PM">PM</option>
+            </select>
+        </div>
+
+        <h3>Choose Our Date 💕</h3>
+
+        <div class="options">
+
+            <label>
+                <input type="radio" name="plan" value="Coffee Date">
+                <span>☕ Coffee Date</span>
+            </label>
+
+            <label>
+                <input type="radio" name="plan" value="Candle Light Dinner">
+                <span>🍽️ Candle Light Dinner</span>
+            </label>
+
+            <label>
+                <input type="radio" name="plan" value="Sunset Walk">
+                <span>🌅 Sunset Walk</span>
+            </label>
+
+            <label>
+                <input type="radio" name="plan" value="Garden Date">
+                <span>🌳 Garden Date</span>
+            </label>
+
+            <label>
+                <input type="radio" name="plan" value="Long Drive">
+                <span>🚗 Long Drive</span>
+            </label>
+
+            <label>
+                <input type="radio" name="plan" value="Ice Cream Date">
+                <span>🍦 Ice Cream Date</span>
+            </label>
+
+            <label>
+                <input type="radio" name="plan" value="Picnic Date">
+                <span>🧺 Picnic Date</span>
+            </label>
+
+            <label>
+                <input type="radio" name="plan" value="Surprise Date">
+                <span>🌸 Surprise Date</span>
+            </label>
+
+        </div>
+
+        <button onclick="submitDate()">
+            💖 Plan Our Special Date 💖
+        </button>
+
+    </div>
+
+</div>
+
+<div class="popup" id="popup">
+
+    <div class="popup-card">
+
+        <h2>Yayyy My Baby ❤️</h2>
+
+        <p id="details"></p>
+
+        <button onclick="closePopup()">
+            Close ❤️
+        </button>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script src="script.js"></script>
+
+</body>
+</html>
